@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+*.mp4
+*.mov
+*.avi
+
+# OS files
+.DS_Store
+*.swp
+*.swo
+*~
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/

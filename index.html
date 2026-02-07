@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>慢慢来 | 给自己一个喘息的空间</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-decoration">
+        <div class="cloud cloud-1">☁</div>
+        <div class="cloud cloud-2">☁</div>
+        <div class="cloud cloud-3">☁</div>
+    </div>
+
+    <div class="app">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">🌿 慢慢来</div>
+            <div class="tagline">给自己一个喘息的空间 ☕</div>
+            <div class="header-decoration">
+                <span>🌸</span>
+                <span>🍃</span>
+                <span>🌼</span>
+            </div>
+        </header>
+
+        <!-- 欢迎语 -->
+        <section class="welcome-section" id="welcomeSection">
+            <div class="welcome-card">
+                <div class="welcome-illustration">🌿</div>
+                <h2>嗨，你来了</h2>
+                <p class="welcome-text">累的时候，就停下来休息一下吧</p>
+                <p class="welcome-sub">这里没有催促，没有评判</p>
+                <button class="btn-start-journey" onclick="startJourney()">开始</button>
+            </div>
+        </section>
+
+        <!-- 引导式问答区域 -->
+        <section class="guide-section hidden" id="guideSection">
+            <div class="guide-card">
+                <!-- 进度 -->
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <!-- 步骤1: 此刻状态 -->
+                <div class="step active" data-step="0">
+                    <div class="step-header">
+                        <span class="step-number">1</span>
+                        <span class="step-label">先说说现在的感觉</span>
+                    </div>
+                    <div class="mood-options">
+                        <button class="mood-btn" onclick="selectMood('exhausted')">
+                            <span class="mood-emoji">🥺</span>
+                            <span>有点累了</span>
+                            <span class="mood-desc">身体被掏空</span>
+                        </button>
+                        <button class="mood-btn" onclick="selectMood('overwhelmed')">
+                            <span class="mood-emoji">😰</span>
+                            <span>喘不过气</span>
+                            <span class="mood-desc">事情太多了</span>
+                        </button>
+                        <button class="mood-btn" onclick="selectMood('anxious')">
+                            <span class="mood-emoji">😟</span>
+                            <span>有些不安</span>
+                            <span class="mood-desc">心里慌慌的</span>
+                        </button>
+                        <button class="mood-btn" onclick="selectMood('fine')">
+                            <span class="mood-emoji">😊</span>
+                            <span>还挺好的</span>
+                            <span class="mood-desc">一切正常</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 步骤2: 压力来源 -->
+                <div class="step" data-step="1">
+                    <div class="step-header">
+                        <span class="step-number">2</span>
+                        <span class="step-label">是什么让你这样呢</span>
+                    </div>
+                    <p class="step-hint">可以选多个，也可以只看看不说话</p>
+                    <div class="tag-cloud">
+                        <button class="tag-btn" onclick="toggleTag(this, '工作多')">
+                            <span class="tag-icon">📋</span> 工作多到做不完
+                        </button>
+                        <button class="tag-btn" onclick="toggleTag(this, '时间紧')">
+                            <span class="tag-icon">⏰</span> 时间不够用
+                        </button>
+                        <button class="tag-btn" onclick="toggleTag(this, '难取舍')">
+                            <span class="tag-icon">⚖️</span> 事情太多难取舍
+                        </button>
+                        <button class="tag-btn" onclick="toggleTag(this, '沟通累')">
+                            <span class="tag-icon">💬</span> 和人打交道好累
+                        </button>
+                        <button class="tag-btn" onclick="toggleTag(this, '没头绪')">
+                            <span class="tag-icon">🤔</span> 不知道下一步
+                        </button>
+                        <button class="tag-btn" onclick="toggleTag(this, 'JustTired')">
+                            <span class="tag-icon">😮‍💨</span> 就是有点累
+                        </button>
+                        <button class="tag-btn" onclick="toggleTag(this, '完美主义')">
+                            <span class="tag-icon">✨</span> 想要做得更好
+                        </button>
+                        <button class="tag-btn" onclick="toggleTag(this, '不被理解')">
+                            <span class="tag-icon">💔</span> 感觉不被理解
+                        </button>
+                    </div>
+                    <button class="btn-next-step" onclick="nextStep()">
+                        嗯，我选好了 <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+
+                <!-- 步骤3: 温暖建议 -->
+                <div class="step" data-step="2">
+                    <div class="step-header">
+                        <span class="step-number">3</span>
+                        <span class="step-label">给你准备了一点小建议</span>
+                    </div>
+                    <div class="suggestion-card" id="suggestionCard">
+                        <div class="suggestion-icon" id="suggestionIcon">🌸</div>
+                        <div class="suggestion-content">
+                            <p id="suggestionText"></p>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-try" onclick="startRelaxation()">
+                            <span class="btn-icon">🌬️</span> 试试这个放松
+                        </button>
+                        <button class="btn-skip" onclick="goToRest()">
+                            只想安静待一会儿 <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 休息区域 -->
+        <section class="rest-section hidden" id="restSection">
+            <div class="rest-card">
+                <button class="back-btn" onclick="backToGuide()">
+                    <span>←</span> 重新选择
+                </button>
+
+                <div class="rest-title">
+                    <span id="restIcon">🌿</span>
+                    <h2 id="restTitle">深呼吸</h2>
+                </div>
+                <p class="rest-desc" id="restDesc"></p>
+
+                <!-- 呼吸动画 -->
+                <div class="breath-container" id="breathContainer">
+                    <div class="breath-core">
+                        <div class="breath-circle" id="breathCircle"></div>
+                        <span class="breath-text" id="breathText">准备好</span>
+                    </div>
+                    <div class="breath-glow"></div>
+                </div>
+
+                <!-- 伸展提示 -->
+                <div class="stretch-area hidden" id="stretchArea">
+                    <div class="stretch-illustration">
+                        <span id="stretchEmoji">🧘‍♀️</span>
+                    </div>
+                    <p class="stretch-text" id="stretchText"></p>
+                </div>
+
+                <!-- 文字引导 -->
+                <div class="guide-text" id="guideText"></div>
+
+                <!-- 操作按钮 -->
+                <div class="rest-actions">
+                    <button class="btn-start-rest" id="startBtn" onclick="startBreathing()">开始</button>
+                    <button class="btn-stop-rest hidden" id="stopBtn" onclick="stopBreathing()">好了</button>
+                </div>
+
+                <!-- 完成后 -->
+                <div class="complete-message hidden" id="completeMessage">
+                    <div class="complete-icon">🌸</div>
+                    <p>你做得很好 💛</p>
+                    <p class="complete-hint">休息够了，就继续向前走吧</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" onclick="showPage('home')">
+                <span class="nav-icon">🏠</span>
+                <span>首页</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showPage('mood')">
+                <span class="nav-icon">📔</span>
+                <span>心情</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showPage('words')">
+                <span class="nav-icon">💌</span>
+                <span>小语</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- 心情页面（动态加载） -->
+    <div class="mood-page hidden" id="moodPage">
+        <div class="mood-container">
+            <button class="back-btn-small" onclick="showPage('home')">← 返回</button>
+
+            <div class="mood-card">
+                <h3>今天感觉如何？</h3>
+                <p class="mood-hint">不用逞强，如实记录就好</p>
+                <div class="mood-choices">
+                    <button class="mood-choice" onclick="recordMood(5)">
+                        <span class="mood-face">😊</span>
+                        <span class="mood-label">很好</span>
+                    </button>
+                    <button class="mood-choice" onclick="recordMood(4)">
+                        <span class="mood-face">🙂</span>
+                        <span class="mood-label">不错</span>
+                    </button>
+                    <button class="mood-choice" onclick="recordMood(3)">
+                        <span class="mood-face">😐</span>
+                        <span class="mood-label">一般</span>
+                    </button>
+                    <button class="mood-choice" onclick="recordMood(2)">
+                        <span class="mood-face">😔</span>
+                        <span class="mood-label">不太好</span>
+                    </button>
+                    <button class="mood-choice" onclick="recordMood(1)">
+                        <span class="mood-face">😢</span>
+                        <span class="mood-label">很难过</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mood-card">
+                <h3>这个月的记录</h3>
+                <div class="mood-calendar" id="moodCalendar"></div>
+                <div class="mood-summary" id="moodSummary"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 小语页面 -->
+    <div class="words-page hidden" id="wordsPage">
+        <div class="words-container">
+            <button class="back-btn-small" onclick="showPage('home')">← 返回</button>
+
+            <div class="words-card">
+                <div class="words-icon">💌</div>
+                <h3>给你一句话</h3>
+                <div class="words-content" id="wordsContent">
+                    <p class="words-text"></p>
+                    <p class="words-author"></p>
+                </div>
+                <button class="btn-new-words" onclick="newWords()">下一句</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 浮云装饰 -->
+    <div class="floating-elements">
+        <div class="float-item" style="--delay: 0s; --x: 10%;">🍃</div>
+        <div class="float-item" style="--delay: 2s; --x: 80%;">🌸</div>
+        <div class="float-item" style="--delay: 4s; --x: 30%;">✨</div>
+        <div class="float-item" style="--delay: 1s; --x: 70%;">🌼</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
